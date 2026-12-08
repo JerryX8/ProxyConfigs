@@ -1,0 +1,19 @@
+#!name=番茄小说去广告
+#!desc=屏蔽番茄小说的广告请求和素材。应用内 HTTPS 路径拦截需要启用 MITM。
+# 参考 lodepuly 的 Stash 覆写：https://clashios.app/stoverride/lodepuly_vpn_tool/DragonRead_remove_ads
+# 交叉参考：https://github.com/xhnmt/fqnovel/blob/main/AD_fqnovel.module
+
+[Rule]
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+
+[URL Rewrite]
+# 穿山甲广告请求。主配置排除了 snssdk.com 的 HTTPS 解密。
+^https:\/\/api-access\.pangolin-sdk-toutiao(?:[2-5]|-b)?\.com\/api\/ad\/union\/sdk\/get_ads(?:[/?]|$) - reject
+# 广告素材和组件
+^https?:\/\/sf3-be-pack\.pglstatp-toutiao\.com\/obj\/ad-app-package\/ - reject
+^https:\/\/sf3-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\/ - reject
+^https:\/\/lf[0-9]?-cdn-tos\.bytescm\.com\/obj\/static\/ad\/ - reject
+
+[MITM]
+hostname = %APPEND% api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao2.com, api-access.pangolin-sdk-toutiao3.com, api-access.pangolin-sdk-toutiao4.com, api-access.pangolin-sdk-toutiao5.com, sf3-be-pack.pglstatp-toutiao.com, sf3-fe-tos.pglstatp-toutiao.com, lf*-cdn-tos.bytescm.com

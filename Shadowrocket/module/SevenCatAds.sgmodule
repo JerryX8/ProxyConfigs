@@ -1,0 +1,22 @@
+#!name=七猫小说去广告
+#!desc=屏蔽七猫小说开屏广告、广告素材和部分阅读推广。应用内 HTTPS 路径拦截需要启用 MITM。
+# 参考 lodepuly 的 Stash 覆写：https://clashios.app/stoverride/lodepuly_vpn_tool/SevenCat_remove_ads
+
+[Rule]
+DOMAIN,cdn-ad.wtzw.com,REJECT
+DOMAIN,cdn-new-ad.wtzw.com,REJECT
+
+[URL Rewrite]
+# 开屏广告和广告配置
+^https:\/\/api-cfg\.wtzw\.com\/v1\/splash\/ - reject-dict
+^https:\/\/api-cfg\.wtzw\.com\/v1\/adv\/ - reject
+^https:\/\/api-cfg\.wtzw\.com\/v1\/offline-adv\/index(?:[/?]|$) - reject-dict
+^https:\/\/api-cfg\.wtzw\.com\/v1\/operation\/index\?ad_personal_switch(?:[=&]|$) - reject-dict
+# 推荐书籍弹窗和正文底部推广
+^https:\/\/api-bc\.wtzw\.com\/api\/v1\/book-store\/push-book(?:[/?]|$) - reject-dict
+^https:\/\/cdn\.wtzw\.com\/bookimg\/free\/api\/v1\/reader\/reader-copy-paragraph-all\.json(?:\?|$) - reject-dict
+# 穿山甲广告素材
+^https:\/\/sf3-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\/ - reject
+
+[MITM]
+hostname = %APPEND% api-cfg.wtzw.com, api-bc.wtzw.com, cdn.wtzw.com, sf3-fe-tos.pglstatp-toutiao.com
